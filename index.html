@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>System Message</title>
+
+<style>
+body{
+    margin:0;
+    background:#c0c0c0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Tahoma, sans-serif;
+}
+
+.window{
+    width:480px;
+    background:#d4d0c8;
+    border:2px solid #000;
+    box-shadow:8px 8px 0 #808080;
+    position:relative;
+}
+
+.title-bar{
+    background:#000080;
+    color:white;
+    padding:6px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:bold;
+}
+
+.close{
+    background:#c0c0c0;
+    border:2px solid #000;
+    width:20px;
+    height:20px;
+    text-align:center;
+    cursor:pointer;
+}
+
+.content{
+    padding:20px;
+    font-size:18px;
+    min-height:170px;
+}
+
+.barContainer{
+    width:100%;
+    height:15px;
+    border:2px solid #000;
+    background:white;
+    margin-top:10px;
+}
+
+.loadingBar{
+    width:0%;
+    height:100%;
+    background:#000080;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding:15px;
+}
+
+button{
+    padding:6px 20px;
+    background:#d4d0c8;
+    border:2px solid #000;
+    cursor:pointer;
+    font-family:Tahoma;
+}
+
+button:active{
+    border-style:inset;
+}
+</style>
+</head>
+
+<body>
+
+<div class="window">
+    <div class="title-bar">
+        <span>System Message</span>
+        <div class="close" onclick="fakeClose()">X</div>
+    </div>
+
+    <div class="content">
+        <div id="textArea">Initializing system...</div>
+        <div class="barContainer" id="loaderBox">
+            <div class="loadingBar" id="bar"></div>
+        </div>
+    </div>
+
+    <div class="buttons" id="btns" style="display:none;">
+        <button onclick="startLove()">Okay</button>
+        <button onclick="startLove()">Yes</button>
+    </div>
+</div>
+
+<script>
+
+let bar = document.getElementById("bar");
+let textArea = document.getElementById("textArea");
+let loaderBox = document.getElementById("loaderBox");
+let btns = document.getElementById("btns");
+
+let progress = 0;
+
+let loader = setInterval(()=>{
+    progress += 4;
+    bar.style.width = progress + "%";
+
+    if(progress >= 100){
+        clearInterval(loader);
+
+        setTimeout(()=>{
+            textArea.innerText = "Scanning for virus...";
+        },500);
+
+        setTimeout(()=>{
+            textArea.innerText = "Virus detected: I'd write millions of lines of code for you";
+            btns.style.display = "flex";
+        },1500);
+    }
+
+},100);
+
+function fakeClose(){
+    textArea.innerText = "Error: You cannot escape friendship.";
+}
+
+function startLove(){
+    btns.style.display = "none";
+    loaderBox.style.display = "none";
+    textArea.innerHTML = "";
+
+    let count = 0;
+
+    let spam = setInterval(()=>{
+        let line = document.createElement("div");
+        line.innerText = "I love you <3";
+        textArea.appendChild(line);
+
+        count++;
+
+        if(count >= 14){
+            clearInterval(spam);
+
+            setTimeout(()=>{
+                createSecondPopup();
+            },1000);
+        }
+
+    },200);
+}
+
+function createSecondPopup(){
+
+    let popup2 = document.createElement("div");
+    popup2.className = "window";
+    popup2.style.position = "absolute";
+    popup2.style.top = "55%";
+    popup2.style.left = "55%";
+    popup2.style.transform = "translate(-50%, -50%)";
+
+    popup2.innerHTML = `
+        <div class="title-bar">
+            <span>System Message</span>
+            <div class="close">X</div>
+        </div>
+        <div class="content">
+            love you Meghal Chhetri, you do not need a cs dude
+        </div>
+    `;
+
+    document.body.appendChild(popup2);
+
+    setTimeout(()=>{
+        createThirdPopup();
+    },1000);
+}
+
+function createThirdPopup(){
+
+    let popup3 = document.createElement("div");
+    popup3.className = "window";
+    popup3.style.position = "absolute";
+    popup3.style.top = "60%";
+    popup3.style.left = "60%";
+    popup3.style.transform = "translate(-50%, -50%)";
+
+    popup3.innerHTML = `
+        <div class="title-bar">
+            <span>System Message</span>
+            <div class="close">X</div>
+        </div>
+        <div class="content">
+            You cannot escape this friendship.
+        </div>
+    `;
+
+    document.body.appendChild(popup3);
+}
+
+</script>
+
+</body>
+</html>
